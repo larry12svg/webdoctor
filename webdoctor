@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebDoctor | Websites for Your Business</title>
+<meta name="description" content="WebDoctor builds and repairs WordPress and custom websites for small businesses. Fast, mobile-friendly and easy to manage.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%239a2b4e%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234a1024%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22url(%23g)%22/%3E%3Crect%20x=%2212%22%20y=%2215%22%20width=%2240%22%20height=%2234%22%20rx=%226%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M12%2024h40%22%20stroke=%22%23fff%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M17%2038h8l3.5-8%205%2015%204-9.5H47%22%20fill=%22none%22%20stroke=%22%23e3c26f%22%20stroke-width=%223.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fcf9f7;--surface:#fff;--alt:#f6eeea;--ink:#2a1a20;--muted:#6b5a62;--line:#e8dcd6;
+  --accent:#7a1f3d;--accent-ink:#fff;--soft:#f5e1e7;--warm:#c9a24a;--shadow:0 1px 2px rgba(60,20,32,.07),0 8px 24px rgba(60,20,32,.08);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:ui-serif,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#150f12;--surface:#1f171b;--alt:#191216;--ink:#f6eef1;--muted:#b9a7af;--line:#35272e;
+  --accent:#ec93ab;--accent-ink:#2b0b16;--soft:#3b1824;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.2rem);margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em;margin:0 0 .6rem}
+h1{font:700 clamp(2.1rem,8vw,3.8rem)/1.08 var(--serif);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+h3{font-size:1.15rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:42ch}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:700;color:var(--accent);margin:0 0 .9rem}
+.sub{color:var(--muted);margin:0 0 1.6rem}
+.section{padding:clamp(2.8rem,8vw,5rem) 0}
+.alt{background:var(--alt)}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:-.02em;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.logo{display:block;border-radius:11px;box-shadow:0 2px 8px rgba(74,16,36,.3)}.wm b{color:var(--accent);font-weight:800}
+nav{display:flex;gap:1.2rem;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a.btn{color:var(--accent-ink)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.4rem .85rem;font:inherit}
+@media(max-width:760px){
+  .menu{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:flex-start;padding:1.1rem;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);padding:.8rem 1.5rem;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+
+.hero{padding:clamp(2.5rem,9vw,5.5rem) 0 clamp(2.5rem,6vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center}
+.art{position:relative;height:300px}
+.art div{position:absolute;border-radius:22px;box-shadow:var(--shadow)}
+.art .a{inset:0 16% 28% 0;background:linear-gradient(140deg,#8e2646,#4a1024)}
+.art .b{inset:26% 0 0 24%;background:var(--surface);border:1px solid var(--line);padding:1rem}
+.art .b i{display:block;height:10px;border-radius:6px;background:var(--line);margin:.55rem 0}
+.art .b i:first-child{width:55%;background:var(--soft)}
+.art .c{width:84px;height:84px;right:5%;top:3%;background:var(--warm);border-radius:50%!important}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.art{height:200px;order:-1}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+.ico{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);font-size:1.3rem;margin-bottom:.9rem}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-top:3rem}
+.steps li:before{content:counter(s);position:absolute;top:0;left:0;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.steps p{margin:0;color:var(--muted)}
+
+/* About / profile */
+.about{display:grid;grid-template-columns:240px 1fr;gap:2.4rem;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr;justify-items:start}}
+.slot{position:relative;overflow:hidden}
+.photo{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#8e2646,#4a1024);display:grid;place-items:center;box-shadow:var(--shadow);border:4px solid var(--surface)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{font:700 3.2rem var(--serif);color:#fff;letter-spacing:.02em}
+.slot.has-img .ph{display:none}
+.role{font-weight:700;color:var(--accent);margin:0 0 .8rem}
+.facts{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.4rem}
+.facts a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+
+/* My work (appears only when you add photos) */
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.work-item{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center}
+.work-item img{width:100%;height:100%;object-fit:cover;display:block}
+.work-item:not(.has-img){display:none}
+.work-item .ph{color:var(--muted);font-weight:600;text-align:center;padding:1rem}
+
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{color:var(--muted);margin:.6rem 0 0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow);display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.err{color:#b42318;font-weight:600;margin:0;min-height:1.2em}
+@media(prefers-color-scheme:dark){.err{color:#ff8a80}}
+.list{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:1rem}
+footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.foot p{margin:0}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:.75rem 1.1rem;border-radius:999px;box-shadow:var(--shadow)}
+
+/* Prices and payment */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.price{display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow)}
+.price h3{margin:0}
+.price p{margin:0;color:var(--muted)}
+.price .amt{color:var(--ink);font-size:1.45rem;font-weight:800;letter-spacing:-.03em;margin:.2rem 0}
+.price ul{margin:.4rem 0 1rem;padding-left:1.1rem;color:var(--muted);display:grid;gap:.3rem}
+.price .btn{margin-top:auto;text-align:center}
+.price.pop{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+
+.card .acct{color:var(--ink);font-size:1.35rem;font-weight:800;letter-spacing:.03em;margin:.3rem 0 .8rem}
+.card .acct .acctName{font-size:.95rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.card .btn{padding:.55rem 1.1rem;font-size:.95rem}
+
+/* Owner edit mode */
+.editing{padding-bottom:150px}
+.editing .wa{display:none}
+.editing [contenteditable]{outline:1px dashed var(--accent);outline-offset:3px;cursor:text}
+.editing .slot{outline:3px dashed var(--warm);outline-offset:3px;cursor:pointer}
+.editing .work-item:not(.has-img){display:grid}
+.edit-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:var(--bg);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));display:grid;gap:.6rem;justify-items:center;text-align:center}
+.edit-bar p{margin:0;font-size:.9rem}
+.edit-bar div{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.edit-bar .btn{padding:.55rem 1.1rem}
+.edit-bar .btn.ghost{color:var(--bg);border-color:var(--bg)}
+.rm{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#b42318;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;z-index:2}
+.photo .rm{top:12px;right:12px}
+.slot:not(.has-img) .rm{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-wa="2348146247942" data-phone="0814 624 7942" data-email="olanrewajusewanu@gmail.com" data-pay="" data-opay="7051083303" data-moni="" data-acct="Sanyaolu Olanrewaju">
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark"><svg class="logo" viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="WebDoctor logo" focusable="false">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2b4e"/><stop offset="1" stop-color="#4a1024"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+        <rect x="12" y="15" width="40" height="34" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+        <path d="M12 24h40" stroke="#fff" stroke-width="3"/>
+        <circle cx="18" cy="19.5" r="1.4" fill="#e3c26f"/><circle cx="23" cy="19.5" r="1.4" fill="#e3c26f"/>
+        <path d="M17 38h8l3.5-8 5 15 4-9.5H47" fill="none" stroke="#e3c26f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></span><span class="wm">Web<b>Doctor</b></span></a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#pricing">Prices</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#contact">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">WebDoctor &middot; Websites for small businesses</p>
+        <h1>A healthy website for your growing business.</h1>
+        <p class="lead">I build WordPress and custom websites, and I repair the ones that are slow, broken or out of date. Easy for you to manage and great on phones.</p>
+        <div class="row">
+          <a class="btn" href="#contact">Start your website</a>
+          <a class="btn ghost" href="#services">See services</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"><div class="a"></div><div class="b"><i></i><i></i><i></i></div><div class="c"></div></div>
+    </div>
+  </section>
+
+  <section id="services" class="section alt">
+    <div class="wrap">
+      <h2>How WebDoctor can help</h2>
+      <p class="sub">Everything you need to get your business online and keep it healthy.</p>
+      <div class="cards">
+        <article class="card"><span class="ico" aria-hidden="true">🌐</span><h3>WordPress websites</h3><p>A professional site you can edit yourself: pages, blog, photos and more.</p></article>
+        <article class="card"><span class="ico" aria-hidden="true">🛒</span><h3>Online stores</h3><p>Show your products, take orders and accept payments with WooCommerce.</p></article>
+        <article class="card"><span class="ico" aria-hidden="true">🎨</span><h3>Redesign</h3><p>Give an old, slow or confusing website a fresh and modern look.</p></article>
+        <article class="card"><span class="ico" aria-hidden="true">🩺</span><h3>Check-up and repair</h3><p>Slow, hacked or broken? I find what is wrong and fix it.</p></article>
+        <article class="card"><span class="ico" aria-hidden="true">🛠️</span><h3>Care and support</h3><p>Updates, backups and security checks so your site stays safe and fast.</p></article>
+        <article class="card"><span class="ico" aria-hidden="true">📱</span><h3>Mobile first</h3><p>Every site is built to work smoothly on phones, where most visitors are.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap about">
+      <div class="slot photo" data-slot="profile" aria-label="Profile photo">
+        <img alt="Sanyaolu Olanrewaju" hidden>
+        <span class="ph" aria-hidden="true">SO</span>
+      </div>
+      <div>
+        <p class="eyebrow">Meet the doctor</p>
+        <h2>Sanyaolu Olanrewaju</h2>
+        <p class="role">Founder, WebDoctor</p>
+        <p>Hi, I'm Sanyaolu, the person behind WebDoctor. I help business owners get a clean, fast website that is easy to manage, and I fix websites that are slow, broken or out of date. You will always deal with me directly.</p>
+        <ul class="facts">
+          <li>📞 <a id="phoneAbout" href="tel:+2348146247942">0814 624 7942</a></li>
+          <li>✉️ <a id="mailAbout" href="mailto:olanrewajusewanu@gmail.com">olanrewajusewanu@gmail.com</a></li>
+        </ul>
+        <div class="row">
+          <a class="btn" href="#contact">Work with me</a>
+          <a class="btn ghost" id="waAbout" href="#">WhatsApp me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section alt" hidden>
+    <div class="wrap">
+      <h2>My work</h2>
+      <p class="sub">A few websites I have built and fixed.</p>
+      <div class="work">
+        <div class="slot work-item" data-slot="w1"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+        <div class="slot work-item" data-slot="w2"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+        <div class="slot work-item" data-slot="w3"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+        <div class="slot work-item" data-slot="w4"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+        <div class="slot work-item" data-slot="w5"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+        <div class="slot work-item" data-slot="w6"><img alt="Project photo" hidden><span class="ph">+ Add project photo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Four simple steps from idea to live website.</p>
+      <ol class="steps">
+        <li><h3>Chat</h3><p>Tell me about your business and what you want your site to do.</p></li>
+        <li><h3>Plan</h3><p>I send a clear plan, timeline and price for your approval.</p></li>
+        <li><h3>Build</h3><p>I design and build it, and you review it along the way.</p></li>
+        <li><h3>Launch</h3><p>We go live and I show you how to manage it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="section alt">
+    <div class="wrap">
+      <h2>Prices</h2>
+      <p class="sub">Clear starting prices in naira. The final price depends on what you need.</p>
+      <div class="prices">
+        <article class="price">
+          <h3>Portfolio website</h3>
+          <p class="amt">₦50,000 – ₦150,000</p>
+          <p>A clean website to show your work, skills and contact details.</p>
+          <ul><li>Mobile-friendly design</li><li>Gallery for your work</li><li>Contact buttons</li></ul>
+          <a class="btn ghost" href="#contact">Get started</a>
+        </article>
+        <article class="price pop">
+          <h3>E-commerce store</h3>
+          <p class="amt">₦200,000 – ₦1,000,000</p>
+          <p>An online shop to show products, take orders and get paid.</p>
+          <ul><li>Product pages and cart</li><li>Online payment setup</li><li>Mobile-friendly design</li></ul>
+          <a class="btn" href="#contact">Get started</a>
+        </article>
+        <article class="price">
+          <h3>Business website</h3>
+          <p class="amt">Ask for a quote</p>
+          <p>A full website for your company with services, about and contact pages.</p>
+          <ul><li>Several pages</li><li>Mobile-friendly design</li><li>Contact buttons</li></ul>
+          <a class="btn ghost" href="#contact">Get a quote</a>
+        </article>
+        <article class="price">
+          <h3>Redesign</h3>
+          <p class="amt">Ask for a quote</p>
+          <p>A fresh, modern look for a website that is old or confusing.</p>
+          <ul><li>New design</li><li>Faster pages</li><li>Better on phones</li></ul>
+          <a class="btn ghost" href="#contact">Get a quote</a>
+        </article>
+        <article class="price">
+          <h3>Check-up and repair</h3>
+          <p class="amt">Ask for a quote</p>
+          <p>Slow, hacked or broken? I find what is wrong and fix it.</p>
+          <ul><li>Full website check</li><li>Fixes and clean-up</li><li>Security advice</li></ul>
+          <a class="btn ghost" href="#contact">Get a quote</a>
+        </article>
+        <article class="price">
+          <h3>Care and support</h3>
+          <p class="amt">Ask for a quote</p>
+          <p>Ongoing help so your website stays safe, fast and up to date.</p>
+          <ul><li>Updates and backups</li><li>Security checks</li><li>Help when you need it</li></ul>
+          <a class="btn ghost" href="#contact">Get a quote</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="payment" class="section">
+    <div class="wrap">
+      <h2>How to pay</h2>
+      <p class="sub">Simple and safe. You pay only after we agree the work.</p>
+      <div class="cards">
+        <article class="card"><span class="ico" aria-hidden="true">📲</span><h3>OPay</h3>
+          <p>Send your payment to this OPay account:</p>
+          <p class="acct"><span id="opayNum">7051083303</span><br><span class="acctName">Sanyaolu Olanrewaju</span></p>
+          <p><button class="btn ghost" type="button" data-copy="opayNum">Copy account number</button></p>
+        </article>
+        <article class="card"><span class="ico" aria-hidden="true">🏧</span><h3>Moniepoint</h3>
+          <p id="moniNone">Ask me for my Moniepoint account details on WhatsApp.</p>
+          <div id="moniBox" hidden>
+            <p>Send your payment to this Moniepoint account:</p>
+            <p class="acct"><span id="moniNum"></span><br><span class="acctName">Sanyaolu Olanrewaju</span></p>
+            <p><button class="btn ghost" type="button" data-copy="moniNum">Copy account number</button></p>
+          </div>
+        </article>
+        <article class="card"><span class="ico" aria-hidden="true">💳</span><h3>Pay online</h3><p id="payNone">A secure link for card, bank and USSD payment is available on request.</p><p><a class="btn" id="payBtn" href="#" rel="noopener" hidden>Pay online</a></p></article>
+        <article class="card"><span class="ico" aria-hidden="true">🤝</span><h3>Deposit and balance</h3><p>A deposit starts the work, and the balance is paid when your website goes live.</p></article>
+      </div>
+      <p class="hint" style="margin-top:1.2rem">Before you send money, check that the account name matches the name shown here. After paying, send me a screenshot on WhatsApp so I can confirm it.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section alt">
+    <div class="wrap" style="max-width:760px">
+      <h2>Questions, answered</h2>
+      <details><summary>How long does a website take?</summary><p>Most small business websites take two to four weeks, depending on size and how quickly content is ready.</p></details>
+      <details><summary>Can I update the website myself?</summary><p>Yes. With WordPress you can change text, photos and pages yourself, and I will show you how.</p></details>
+      <details><summary>Do I need to buy a domain and hosting?</summary><p>Yes, but I can guide you to pick good ones and set everything up for you.</p></details>
+      <details><summary>Can you fix my existing website?</summary><p>Yes. Send me the link and tell me what is wrong, and I will check it and tell you what it needs.</p></details>
+      <details><summary>How much does it cost?</summary><p>Portfolio websites are ₦50,000 to ₦150,000 and online stores are ₦200,000 to ₦1,000,000. See the Prices section, or send me a message for a clear quote.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap two">
+      <div>
+        <h2>Let's talk about your website</h2>
+        <p class="lead">Fill in the form and tap send. It opens WhatsApp or your email with your message ready to go.</p>
+        <ul class="list">
+          <li><strong>Phone / WhatsApp</strong><br><a id="phoneContact" href="tel:+2348146247942">0814 624 7942</a> &middot; <a id="waLink" href="#">Chat on WhatsApp</a></li>
+          <li><strong>Email</strong><br><a id="mailLink" href="#">olanrewajusewanu@gmail.com</a></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <label>Your name<input id="f-name" type="text" maxlength="80" autocomplete="name" required></label>
+        <label>Phone or email<input id="f-contact" type="text" maxlength="120" autocomplete="off" required></label>
+        <label>What do you need?
+          <select id="f-type">
+            <option>A new website</option>
+            <option>An online store</option>
+            <option>Redesign my website</option>
+            <option>Fix or repair my website</option>
+            <option>Website care and support</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Tell me about your business<textarea id="f-msg" maxlength="1500" required></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="button" id="sendWa">Send on WhatsApp</button>
+        <button class="btn ghost" type="button" id="sendMail">Send by email</button>
+        <p class="hint">Nothing is stored on this website. Your message goes straight to me.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="year"></span> WebDoctor &middot; by Sanyaolu Olanrewaju</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+<script>
+/* Contact details and payment link live on the <body> tag (data-wa, data-phone, data-email, data-pay).
+   Change them from edit mode with the "Contact & payment" button. */
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var editing = false;
+  var currentSlot = null;
+
+  /* ---------- links and menu ---------- */
+  $("year").textContent = new Date().getFullYear();
+  var hello = encodeURIComponent("Hello Sanyaolu, I would like to talk about a website.");
+  function waBase() { return "https://wa.me/" + document.body.dataset.wa + "?text="; }
+
+  function applyConfig() {
+    var d = document.body.dataset;
+    ["waLink", "waFloat", "waAbout"].forEach(function (id) { $(id).href = waBase() + hello; });
+    ["phoneAbout", "phoneContact"].forEach(function (id) {
+      $(id).href = "tel:+" + d.wa; $(id).textContent = d.phone;
+    });
+    ["mailAbout", "mailLink"].forEach(function (id) {
+      $(id).href = "mailto:" + d.email; $(id).textContent = d.email;
+    });
+    var hasPay = /^https:\/\//i.test(d.pay || "");
+    $("payBtn").hidden = !hasPay;
+    $("payNone").hidden = hasPay;
+    if (hasPay) $("payBtn").href = d.pay;
+    $("opayNum").textContent = d.opay;
+    $("moniNum").textContent = d.moni;
+    $("moniBox").hidden = !d.moni;
+    $("moniNone").hidden = !!d.moni;
+    Array.prototype.forEach.call(document.querySelectorAll(".acctName"), function (n) { n.textContent = d.acct; });
+  }
+  applyConfig();
+
+  /* copy account number buttons */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var num = $(btn.getAttribute("data-copy")).textContent.replace(/\D/g, "");
+      var done = function () {
+        var old = btn.textContent; btn.textContent = "Copied ✓";
+        setTimeout(function () { btn.textContent = old; }, 2000);
+      };
+      var fallback = function () {
+        var t = document.createElement("textarea");
+        t.value = num; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Copy this number:", num); }
+        t.remove();
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(done, fallback);
+      else fallback();
+    });
+  });
+
+  var nav = $("nav"), menu = $("menu");
+  menu.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+  });
+
+  /* ---------- contact form ---------- */
+  function read() {
+    var name = $("f-name").value.trim();
+    var contact = $("f-contact").value.trim();
+    var msg = $("f-msg").value.trim();
+    if (name.length < 2) { $("err").textContent = "Please enter your name."; return null; }
+    if (contact.length < 5) { $("err").textContent = "Please add your phone number or email."; return null; }
+    if (msg.length < 10) { $("err").textContent = "Please tell me a little more about your business."; return null; }
+    $("err").textContent = "";
+    return {
+      name: name,
+      text: "Hello, my name is " + name + ".\nI need: " + $("f-type").value +
+            "\nContact: " + contact + "\n\n" + msg
+    };
+  }
+  $("sendWa").addEventListener("click", function () {
+    var d = read(); if (!d) return;
+    window.open(waBase() + encodeURIComponent(d.text), "_blank", "noopener");
+  });
+  $("sendMail").addEventListener("click", function () {
+    var d = read(); if (!d) return;
+    window.location.href = "mailto:" + document.body.dataset.email + "?subject=" +
+      encodeURIComponent("Website enquiry from " + d.name) + "&body=" + encodeURIComponent(d.text);
+  });
+
+  /* ---------- photo slots ---------- */
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+
+  function setSlot(slot, src) {
+    var img = slot.querySelector("img");
+    if (src) { img.src = src; img.hidden = false; slot.classList.add("has-img"); }
+    else { img.removeAttribute("src"); img.hidden = true; slot.classList.remove("has-img"); }
+    updateWork();
+  }
+  function updateWork() {
+    var any = document.querySelector("#work img[src]");
+    $("work").hidden = !(any || editing);
+  }
+  slots.forEach(function (s) {
+    var img = s.querySelector("img");
+    if (img.getAttribute("src")) { img.hidden = false; s.classList.add("has-img"); }
+  });
+  updateWork();
+
+  function resizePhoto(file, maxSide, done) {
+    if (!file || !/^image\//.test(file.type)) { alert("Please choose a photo."); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, maxSide / Math.max(im.width, im.height));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width * s));
+        c.height = Math.max(1, Math.round(im.height * s));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        done(c.toDataURL("image/jpeg", 0.82));
+      };
+      im.onerror = function () { alert("That photo could not be opened. Please try another one."); };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- owner edit mode ---------- */
+  function buildHtml() {
+    var clone = document.documentElement.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll(".edit-ui"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(clone.querySelectorAll("[contenteditable]"), function (n) { n.removeAttribute("contenteditable"); });
+    Array.prototype.forEach.call(clone.querySelectorAll("details"), function (d) { d.removeAttribute("open"); });
+    clone.querySelector("body").classList.remove("editing");
+    if (!clone.querySelector("body").getAttribute("class")) clone.querySelector("body").removeAttribute("class");
+    var work = clone.querySelector("#work");
+    if (!work.querySelector("img[src]")) work.setAttribute("hidden", "");
+    return "<!doctype html>\n" + clone.outerHTML;
+  }
+
+  function download() {
+    var blob = new Blob([buildHtml()], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+  }
+
+  function enableEdit() {
+    if (editing) return;
+    editing = true;
+    document.body.classList.add("editing");
+
+    var textSel = "main :is(h1,h2,h3,p,summary):not(form *):not(.err):not(.ph):not(.acct):not(#payBtn *)," +
+                  "main .price li,footer p:first-child";
+    Array.prototype.forEach.call(document.querySelectorAll(textSel), function (el) {
+      el.setAttribute("contenteditable", "true");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+
+    // Photo picker
+    var file = document.createElement("input");
+    file.type = "file"; file.accept = "image/*"; file.className = "edit-ui"; file.hidden = true;
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      var slot = currentSlot;
+      file.value = "";
+      if (!f || !slot) return;
+      resizePhoto(f, slot.getAttribute("data-slot") === "profile" ? 700 : 1000, function (data) { setSlot(slot, data); });
+    });
+    document.body.appendChild(file);
+
+    slots.forEach(function (slot) {
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.className = "edit-ui rm"; rm.textContent = "×";
+      rm.setAttribute("aria-label", "Remove photo");
+      rm.addEventListener("click", function (e) { e.stopPropagation(); setSlot(slot, null); });
+      slot.appendChild(rm);
+      slot.addEventListener("click", function () {
+        if (!editing) return;
+        currentSlot = slot; file.click();
+      });
+    });
+    updateWork();
+
+    // Bottom toolbar
+    var bar = document.createElement("div");
+    bar.className = "edit-ui edit-bar";
+    bar.innerHTML = '<p>Edit mode: tap any text to change it. Tap a photo to replace it.</p>' +
+      '<div><button class="btn" type="button" id="dl">Download updated website</button>' +
+      '<button class="btn ghost" type="button" id="cfg">Contact &amp; payment</button>' +
+      '<button class="btn ghost" type="button" id="ex">Exit</button></div>';
+    document.body.appendChild(bar);
+    $("dl").addEventListener("click", download);
+    $("cfg").addEventListener("click", function () {
+      var d = document.body.dataset;
+      var phone = window.prompt("Your phone / WhatsApp number (example 0814 624 7942):", d.phone);
+      if (phone === null) return;
+      var digits = phone.replace(/\D/g, "");
+      if (digits.indexOf("234") === 0) digits = digits.slice(3);
+      else if (digits.charAt(0) === "0") digits = digits.slice(1);
+      if (digits.length < 9 || digits.length > 11) { alert("That phone number does not look right. Nothing was changed."); return; }
+      var email = window.prompt("Your email address:", d.email);
+      if (email === null) return;
+      email = email.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert("That email does not look right. Nothing was changed."); return; }
+      var pay = window.prompt("Online payment link (Paystack or Flutterwave, starts with https://). Leave empty for none:", d.pay || "");
+      if (pay === null) return;
+      pay = pay.trim();
+      if (pay && !/^https:\/\/[^\s"'<>]+$/i.test(pay)) { alert("The payment link must start with https:// and have no spaces. Nothing was changed."); return; }
+      var acct = window.prompt("Account name shown to customers:", d.acct);
+      if (acct === null) return;
+      acct = acct.trim().slice(0, 60);
+      if (acct.length < 2) { alert("Please enter the account name. Nothing was changed."); return; }
+      var opay = window.prompt("OPay account number (10 digits). Leave empty to hide:", d.opay);
+      if (opay === null) return;
+      opay = opay.replace(/\D/g, "");
+      if (opay && opay.length !== 10) { alert("An account number has 10 digits. Nothing was changed."); return; }
+      var moni = window.prompt("Moniepoint account number (10 digits). Leave empty if none:", d.moni);
+      if (moni === null) return;
+      moni = moni.replace(/\D/g, "");
+      if (moni && moni.length !== 10) { alert("An account number has 10 digits. Nothing was changed."); return; }
+      d.acct = acct; d.opay = opay; d.moni = moni;
+      d.wa = "234" + digits;
+      var local = "0" + digits;
+      d.phone = local.length === 11 ? local.slice(0, 4) + " " + local.slice(4, 7) + " " + local.slice(7) : local;
+      d.email = email;
+      d.pay = pay;
+      applyConfig();
+      alert("Updated. Tap Download updated website to save it.");
+    });
+    $("ex").addEventListener("click", function () {
+      if (window.confirm("Leave edit mode? Changes you have not downloaded will be lost.")) {
+        location.hash = ""; location.reload();
+      }
+    });
+
+    // Keep pasted text plain and stop headings from splitting
+    document.addEventListener("paste", function (e) {
+      if (editing && e.target.closest && e.target.closest("[contenteditable]")) {
+        e.preventDefault();
+        var t = (e.clipboardData || window.clipboardData).getData("text/plain");
+        document.execCommand("insertText", false, t);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (editing && e.key === "Enter" && e.target.closest && e.target.closest("h1,h2,h3,summary")) e.preventDefault();
+    });
+    document.addEventListener("click", function (e) {
+      if (editing && e.target.closest && e.target.closest("summary")) e.preventDefault();
+    });
+  }
+
+  // Open edit mode: add #edit to the address, or tap the WD logo 5 times
+  if (location.hash === "#edit") enableEdit();
+  window.addEventListener("hashchange", function () { if (location.hash === "#edit") enableEdit(); });
+  var taps = 0, tapTimer;
+  document.querySelector(".mark").addEventListener("click", function () {
+    taps++; clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () { taps = 0; }, 2500);
+    if (taps >= 5) { taps = 0; enableEdit(); }
+  });
+})();
+</script>
+</body>
+</html>
